@@ -46,6 +46,22 @@ sources:
     relationship: "background"
     note: "Formal statement copied into Challenge.lean, with the definitions it uses from FormalConjecturesForMathlib (Apache-2.0)."
 
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e9d6584/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean"
+    relationship: "adapts"
+    note: >-
+      Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0) supplied the Lean statement
+      of Conjecture 298, copied unchanged into Challenge.lean, and the five definitions it uses
+      (IsTotalDominating, IsTotalNDominatingSet, totalDominationNumber, degreeMultiset,
+      annihilationNumber), copied verbatim from FormalConjecturesForMathlib into Challenge.lean and
+      Solution.lean. Formal Conjectures states the conjecture as open with no proof; the proof in
+      Solution.lean is credited to the automated run described under automation.
+  - id: "https://github.com/ZhaoYiwei2005/total-domination-annihilation-lean"
+    relationship: "other"
+    note: >-
+      A Lean formalization of the weaker total domination-annihilation conjecture gamma_t <= a + 1,
+      not of the four-cycle statement proved here. It was not used and we did not check it.
+
 status:
   scope: "Proves the full conjecture as stated in Formal Conjectures. Lean v4.36.0 and Mathlib v4.36.0."
   sorry_count: 0

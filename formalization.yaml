@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 298: total domination, annihilation number and four-cycles"
+  description: "A Lean 4 proof of Conjecture 298 of DeLaViña's Written on the Wall II (Graffiti.pc, 2007, listed as open): every connected graph G on n > 2 vertices satisfies gamma_t(G) <= a(G) + chi(G), where gamma_t is the total domination number, a the annihilation number (the largest k such that the k smallest degrees sum to at most the number of edges) and chi(G) is 0 if G contains a 4-cycle and 1 otherwise. For graphs with a 4-cycle this is the bound gamma_t <= a, stronger than the total domination-annihilation conjecture gamma_t <= a + 1 of Desormeaux, Haynes and Henning, which it implies. The proof reduces the claim to 3 gamma_t <= m + 2L + Y + 3 chi (m edges, L leaves, Y vertices of degree two) and proves that inequality by growing a total dominating set from leaf supports, charging uncovered degree-two vertices to vertices of degree three and higher, and using Hall's theorem and an exchange argument to choose the charges."
+  authors:
+    - "boeingchoco"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "boeingchoco"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C07"]
+
+sources:
+  - title: "A Lean proof of Written on the Wall II Conjecture 298"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The proof was found and written by the automated run described under automation, without
+      using any other proof of this conjecture or of the weaker total domination-annihilation
+      conjecture.
+  - title: "Relating the total domination number and the annihilation number of cactus graphs and block graphs"
+    id: "https://doi.org/10.26493/1855-3974.1378.11d"
+    type: "paper"
+    relationship: "background"
+    authors: ["Csilla Bujtás", "Marko Jakovac"]
+    note: "Ars Math. Contemp. 16 (2019) 183-202. States the weaker conjecture gamma_t <= a + 1 (their Conjecture 1) and proves it for cactus and block graphs."
+  - title: "Settling the total domination-annihilation conjecture for graphs with minimum degree two"
+    id: "https://arxiv.org/abs/2609.10795"
+    type: "preprint"
+    relationship: "background"
+    authors: ["Marko Jakovac"]
+    note: "Proves gamma_t <= a + 1 for minimum degree two (September 2026); the conjecture was known for minimum degree at least three."
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 298"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web discussion"
+    relationship: "background"
+    authors: ["Ermelinda DeLaViña"]
+    note: "Source of the conjecture (2007, status O; no submitted proof listed when checked on 13 December 2026)."
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture298.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean"
+    type: "other"
+    relationship: "background"
+    note: "Formal statement copied into Challenge.lean, with the definitions it uses from FormalConjecturesForMathlib (Apache-2.0)."
+
+status:
+  scope: "Proves the full conjecture as stated in Formal Conjectures. Lean v4.36.0 and Mathlib v4.36.0."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex CLI (codex exec), non-interactive"
+      tool_setup: >-
+        Codex was given the Formal Conjectures statement and asked to prove or disprove it in
+        Lean 4 (Lean v4.33.1, the Mathlib pinned by google-deepmind/formal-conjectures), checking
+        its own work with `lake env lean` and `#print axioms`, with reasoning effort high. Codex found the mathematical argument and wrote the entire proof.
+      notes: >-
+        The run was orchestrated by Hermes, an AI assistant (Claude Opus 5.5), which re-checked
+        the result, copied the needed definitions verbatim into this Mathlib-only Challenge,
+        moved the proof to Lean/Mathlib v4.36.0 (the proof text is unchanged apart from the
+        import line, the final wrapper theorem and, for 392f, one maxRecDepth option), and wrote
+        this metadata and README. The human maintainer chose to run the experiment and
+        decided to submit; she did not write or check the mathematics.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Hermes agent (Claude Opus 5.5)"]
+  notes: >-
+    No human mathematical review. The agent rebuilt the Lean files independently, confirmed that
+    the main theorem depends only on propext, Classical.choice and Quot.sound, compared the Lean
+    statement with the Written on the Wall II wording, and searched the Palomar registry, the
+    Formal Conjectures pull requests and the web for earlier work. It also searched GitHub repositories and code for earlier Lean work on this conjecture and on the weaker +1 conjecture.
